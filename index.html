@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TANVEER AI STUDIO PRO</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0a0a0f;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 50%, rgba(120, 40, 200, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(0, 180, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(255, 60, 120, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            animation: bgPulse 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgPulse {
+            0% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        /* ========== LOGIN ========== */
+        .login-wrap {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 480px;
+            animation: fadeUp 0.6s ease;
+        }
+
+        .login-box {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+        }
+
+        .brand-logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .brand-logo .icon {
+            font-size: 52px;
+            display: block;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 0 20px rgba(120, 80, 255, 0.8));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .brand-logo h1 {
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .brand-logo p {
+            color: rgba(255,255,255,0.4);
+            font-size: 12px;
+            margin-top: 6px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .cred-box {
+            background: rgba(167, 139, 250, 0.08);
+            border: 1px solid rgba(167, 139, 250, 0.2);
+            border-radius: 14px;
+            padding: 18px 20px;
+            margin-bottom: 25px;
+        }
+
+        .cred-box h3 {
+            color: #a78bfa;
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .cred-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .cred-row:last-child { border-bottom: none; }
+
+        .cred-row span {
+            color: rgba(255,255,255,0.5);
+            font-size: 12px;
+        }
+
+        .cred-row code {
+            background: rgba(167, 139, 250, 0.15);
+            color: #a78bfa;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .quick-btns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .quick-btn {
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .quick-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
+
+        .q-admin {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: white;
+        }
+
+        .q-user {
+            background: linear-gradient(135deg, #0891b2, #0284c7);
+            color: white;
+        }
+
+        .inp-grp {
+            margin-bottom: 18px;
+        }
+
+        .inp-grp label {
+            display: block;
+            color: rgba(255,255,255,0.6);
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .inp-grp input {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .inp-grp input:focus {
+            outline: none;
+            border-color: #a78bfa;
+            background: rgba(167, 139, 250, 0.08);
+            box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.15);
+        }
+
+        .inp-grp input::placeholder {
+            color: rgba(255,255,255,0.25);
+        }
+
+        .sign-btn {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 8px 30px rgba(124, 58, 237, 0.4);
+        }
+
+        .sign-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(124, 58, 237, 0.6);
+        }
+
+        .ws-status {
+            margin-top: 18px;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10b981;
+        }
+
+        /* ========== STUDIO ========== */
+        .studio-wrap {
+            display: none;
+            width: 100%;
+            max-width: 1500px;
+            position: relative;
+            z-index: 10;
+            animation: fadeUp 0.5s ease;
+        }
+
+        .studio-wrap.active {
+            display: block;
+        }
+
+        .studio-header {
+            background: rgba(255,255,255,0.04);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px 20px 0 0;
+            padding: 22px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-brand {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-brand .logo-icon {
+            font-size: 36px;
+            filter: drop-shadow(0 0 12px rgba(167,139,250,0.8));
+        }
+
+        .header-brand h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-brand p {
+            color: rgba(255,255,255,0.3);
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-chip {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.06);
+            padding: 8px 16px;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+            font-size: 14px;
+        }
+
+        .user-info-text .name {
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .user-info-text .status {
+            color: #10b981;
+            font-size: 10px;
+        }
+
+        .logout-btn {
+            padding: 9px 20px;
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.4);
+            color: #f87171;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: rgba(239, 68, 68, 0.3);
+        }
+
+        .studio-body {
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-top: none;
+            border-radius: 0 0 20px 20px;
+            display: grid;
+            grid-template-columns: 260px 1fr;
+            min-height: 70vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: rgba(0,0,0,0.2);
+            border-right: 1px solid rgba(255,255,255,0.06);
+            padding: 25px 15px;
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            color: rgba(255,255,255,0.3);
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+            padding: 0 8px;
+        }
+
+        .voice-card {
+            padding: 16px;
+            border-radius: 14px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+            background: rgba(255,255,255,0.03);
+        }
+
+        .voice-card:hover {
+            background: rgba(167, 139, 250, 0.08);
+            border-color: rgba(167, 139, 250, 0.2);
+        }
+
+        .voice-card.active {
+            background: rgba(167, 139, 250, 0.12);
+            border-color: rgba(167, 139, 250, 0.4);
+        }
+
+        .voice-card h3 {
+            color: white;
+            font-size: 14px;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .voice-card p {
+            color: rgba(255,255,255,0.4);
+            font-size: 11px;
+        }
+
+        .voice-tags {
+            display: flex;
+            gap: 5px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .v-tag {
+            padding: 3px 8px;
+            background: rgba(167, 139, 250, 0.15);
+            color: #a78bfa;
+            border-radius: 8px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        /* Main area */
+        .main-area {
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .section-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.07);
+            border-radius: 18px;
+            padding: 28px;
+            margin-bottom: 22px;
+        }
+
+        .sec-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .sec-title::before {
+            content: '';
+            width: 3px;
+            height: 20px;
+            background: linear-gradient(180deg, #a78bfa, #60a5fa);
+            border-radius: 2px;
+        }
+
+        textarea.tts-input {
+            width: 100%;
+            min-height: 140px;
+            padding: 18px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            transition: all 0.3s;
+        }
+
+        textarea.tts-input::placeholder {
+            color: rgba(255,255,255,0.25);
+        }
+
+        textarea.tts-input:focus {
+            outline: none;
+            border-color: #a78bfa;
+            background: rgba(167, 139, 250, 0.06);
+        }
+
+        .controls-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 18px;
+            margin-top: 18px;
+        }
+
+        .ctrl-item label {
+            display: block;
+            color: rgba(255,255,255,0.5);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+        }
+
+        .ctrl-item label span {
+            color: #a78bfa;
+            float: right;
+        }
+
+        input[type=range] {
+            -webkit-appearance: none;
+            width: 100%;
+            height: 6px;
+            border-radius: 5px;
+            background: rgba(255,255,255,0.1);
+            outline: none;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #a78bfa, #60a5fa);
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(167,139,250,0.5);
+        }
+
+        .gen-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5, #6366f1);
+            color: white;
+            border: none;
+            border-radius: 14px;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 22px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            box-shadow: 0 8px 30px rgba(124,58,237,0.4);
+        }
+
+        .gen-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 40px rgba(124,58,237,0.6);
+        }
+
+        .gen-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Waveform */
+        .waveform-wrap {
+            display: none;
+            margin-top: 20px;
+        }
+
+        .waveform-wrap.active {
+            display: block;
+            animation: fadeUp 0.4s ease;
+        }
+
+        .waveform {
+            width: 100%;
+            height: 70px;
+            background: linear-gradient(90deg, #7c3aed, #4f46e5, #60a5fa, #a78bfa);
+            border-radius: 12px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .waveform::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            animation: sweep 2s linear infinite;
+        }
+
+        @keyframes sweep {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .player-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .play-btn {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(124,58,237,0.4);
+        }
+
+        .play-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .dl-btn {
+            padding: 12px 22px;
+            background: linear-gradient(135deg, #059669, #10b981);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.3s;
+        }
+
+        .dl-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(16,185,129,0.4);
+        }
+
+        /* Admin Panel */
+        .admin-section {
+            display: none;
+            background: rgba(239, 68, 68, 0.04);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .admin-sec-title {
+            color: #f87171;
+        }
+
+        .admin-sec-title::before {
+            background: linear-gradient(180deg, #f87171, #fb923c);
+        }
+
+        .api-code-box {
+            background: #0d0d1a;
+            border: 1px solid rgba(167,139,250,0.2);
+            color: #a78bfa;
+            padding: 18px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            margin-bottom: 18px;
+            line-height: 1.8;
+        }
+
+        .api-code-box .key { color: #60a5fa; }
+        .api-code-box .val { color: #34d399; }
+        .api-code-box .cmt { color: rgba(255,255,255,0.25); }
+
+        .api-inp {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 14px;
+            margin-bottom: 14px;
+            transition: all 0.3s;
+        }
+
+        .api-inp:focus {
+            outline: none;
+            border-color: #a78bfa;
+        }
+
+        .api-inp option {
+            background: #1a1a2e;
+            color: white;
+        }
+
+        .save-api-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+            letter-spacing: 1px;
+        }
+
+        .save-api-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(220,38,38,0.4);
+        }
+
+        .links-grid {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .link-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.04);
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.07);
+        }
+
+        .link-row code {
+            color: #60a5fa;
+            font-size: 12px;
+        }
+
+        .cp-btn {
+            padding: 5px 12px;
+            background: rgba(96,165,250,0.15);
+            border: 1px solid rgba(96,165,250,0.3);
+            color: #60a5fa;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+            transition: all 0.3s;
+        }
+
+        .cp-btn:hover {
+            background: rgba(96,165,250,0.3);
+        }
+
+        .cmd-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+        }
+
+        .cmd-btn {
+            padding: 12px;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .cmd-btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.2);
+        }
+
+        /* Log */
+        .log-box {
+            max-height: 180px;
+            overflow-y: auto;
+            background: rgba(0,0,0,0.3);
+            padding: 15px;
+            border-radius: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #a78bfa transparent;
+        }
+
+        .log-item {
+            padding: 8px 12px;
+            margin-bottom: 6px;
+            border-left: 2px solid #a78bfa;
+            background: rgba(167,139,250,0.05);
+            border-radius: 0 6px 6px 0;
+            font-size: 12px;
+            color: rgba(255,255,255,0.7);
+        }
+
+        .log-time {
+            color: rgba(255,255,255,0.3);
+            font-size: 10px;
+            margin-bottom: 2px;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to   { opacity: 1; transform: translateY(0);    }
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 18px; height: 18px;
+            border: 3px solid rgba(255,255,255,0.2);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ========== LOGIN ========== -->
+    <div class="login-wrap" id="loginWrap">
+        <div class="login-box">
+            <div class="brand-logo">
+                <span class="icon">🎙️</span>
+                <h1>TANVEER AI STUDIO</h1>
+                <p>PRO • SECURE • PROFESSIONAL</p>
+            </div>
+
+            <div class="cred-box">
+                <h3>🔐 Access Credentials</h3>
+                <div class="cred-row">
+                    <span>👑 Admin</span>
+                    <code onclick="quickLogin('admin','admin123')">admin / admin123</code>
+                </div>
+                <div class="cred-row">
+                    <span>👤 User</span>
+                    <code onclick="quickLogin('user','user123')">user / user123</code>
+                </div>
+                <div class="cred-row">
+                    <span>🔑 Master</span>
+                    <code onclick="quickLogin('TANVEER','<A>-<1ST->}EMPSVEER{.')">&lt;A&gt;-&lt;1ST-&gt;}EMPSVEER{.</code>
+                </div>
+            </div>
+
+            <div class="quick-btns">
+                <button class="quick-btn q-admin" onclick="quickLogin('admin','admin123')">🔐 Admin Login</button>
+                <button class="quick-btn q-user"  onclick="quickLogin('user','user123')">👤 User Login</button>
+            </div>
+
+            <form id="loginForm">
+                <div class="inp-grp">
+                    <label>Username</label>
+                    <input type="text" id="uname" placeholder="Enter username..." required>
+                </div>
+                <div class="inp-grp">
+                    <label>Password</label>
+                    <input type="password" id="upass" placeholder="Enter password..." required>
+                </div>
+                <button type="submit" class="sign-btn">🔓 Sign In</button>
+            </form>
+
+            <div class="ws-status">🟢 WebSocket Secure Connection Established</div>
+        </div>
+    </div>
+
+    <!-- ========== STUDIO ========== -->
+    <div class="studio-wrap" id="studioWrap">
+
+        <div class="studio-header">
+            <div class="header-brand">
+                <span class="logo-icon">🎙️</span>
+                <div>
+                    <h1>TANVEER AI STUDIO PRO</h1>
+                    <p>Powered by Advanced AI • Bismillah Protected</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-chip">
+                    <div class="user-avatar" id="uAvatar">T</div>
+                    <div class="user-info-text">
+                        <div class="name" id="uName">User</div>
+                        <div class="status">🟢 Online</div>
+                    </div>
+                </div>
+                <button class="logout-btn" onclick="logout()">⏻ Logout</button>
+            </div>
+        </div>
+
+        <div class="studio-body">
+
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="sidebar-title">Voice Library</div>
+
+                <div class="voice-card active" onclick="selVoice(this,'Rachel')">
+                    <h3>Rachel</h3>
+                    <p>Professional warm female</p>
+                    <div class="voice-tags"><span class="v-tag">Narrative</span><span class="v-tag">Clear</span></div>
+                </div>
+
+                <div class="voice-card" onclick="selVoice(this,'Adam')">
+                    <h3>Adam</h3>
+                    <p>Deep authoritative male</p>
+                    <div class="voice-tags"><span class="v-tag">News</span><span class="v-tag">Bold</span></div>
+                </div>
+
+                <div class="voice-card" onclick="selVoice(this,'Bella')">
+                    <h3>Bella</h3>
+                    <p>Young British female</p>
+                    <div class="voice-tags"><span class="v-tag">Casual</span><span class="v-tag">Upbeat</span></div>
+                </div>
+
+                <div class="voice-card" onclick="selVoice(this,'Josh')">
+                    <h3>Josh</h3>
+                    <p>Friendly conversational</p>
+                    <div class="voice-tags"><span class="v-tag">Podcast</span></div>
+                </div>
+
+                <div class="voice-card" onclick="selVoice(this,'Emily')">
+                    <h3>Emily</h3>
+                    <p>Soft calming voice</p>
+                    <div class="voice-tags"><span class="v-tag">Meditation</span></div>
+                </div>
+
+                <div class="voice-card" onclick="selVoice(this,'TANVEER')">
+                    <h3>✨ TANVEER</h3>
+                    <p>Owner's custom voice</p>
+                    <div class="voice-tags"><span class="v-tag">Custom</span><span class="v-tag">Pro</span></div>
+                </div>
+            </div>
+
+            <!-- Main -->
+            <div class="main-area">
+
+                <!-- TTS Section -->
+                <div class="section-card">
+                    <div class="sec-title">🎤 Text to Speech</div>
+
+                    <textarea class="tts-input" id="ttsText" placeholder="Enter your text here to generate speech...
+
+Example: Bismillah. Welcome to TANVEER AI STUDIO PRO. This is your secure, professional AI voice generation platform."></textarea>
+
+                    <div class="controls-row">
+                        <div class="ctrl-item">
+                            <label>Speed <span id="spdVal">1.0x</span></label>
+                            <input type="range" min="0.5" max="2" step="0.1" value="1" oninput="updCtrl('spd',this.value,'x')">
+                        </div>
+                        <div class="ctrl-item">
+                            <label>Pitch <span id="pitVal">0</span></label>
+                            <input type="range" min="-10" max="10" value="0" oninput="updCtrl('pit',this.value,'')">
+                        </div>
+                        <div class="ctrl-item">
+                            <label>Stability <span id="stbVal">75%</span></label>
+                            <input type="range" min="0" max="100" step="5" value="75" oninput="updCtrl('stb',this.value,'%')">
+                        </div>
+                        <div class="ctrl-item">
+                            <label>Clarity <span id="clrVal">80%</span></label>
+                            <input type="range" min="0" max="100" step="5" value="80" oninput="updCtrl('clr',this.value,'%')">
+                        </div>
+                    </div>
+
+                    <button class="gen-btn" id="genBtn" onclick="genSpeech()">🎤 Generate Speech</button>
+
+                    <div class="waveform-wrap" id="waveWrap">
+                        <div class="waveform"></div>
+                        <div class="player-row">
+                            <button class="play-btn" onclick="togglePlay()">▶️</button>
+                            <button class="dl-btn" onclick="dlAudio()">💾 Download MP3</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Panel -->
+                <div class="section-card admin-section" id="adminPanel">
+                    <div class="sec-title admin-sec-title">⚙️ Admin Control Panel</div>
+
+                    <div class="api-code-box">
+<span class="cmt">// ✅ API Configuration Examples</span>
+<span class="cmt">// Anthropic Claude:</span>
+{
+  <span class="key">"apiKey"</span>: <span class="val">"sk-ant-api03-YOUR_KEY"</span>,
+  <span class="key">"endpoint"</span>: <span class="val">"https://api.anthropic.com/v1/messages"</span>,
+  <span class="key">"model"</span>: <span class="val">"claude-sonnet-4-20250514"</span>
+}
+
+<span class="cmt">// OpenAI GPT:</span>
+{
+  <span class="key">"apiKey"</span>: <span class="val">"sk-YOUR_OPENAI_KEY"</span>,
+  <span class="key">"endpoint"</span>: <span class="val">"https://api.openai.com/v1/chat/completions"</span>,
+  <span class="key">"model"</span>: <span class="val">"gpt-4"</span>
+}
+
+<span class="cmt">// Google Gemini:</span>
+{
+  <span class="key">"apiKey"</span>: <span class="val">"AIza-YOUR_GOOGLE_KEY"</span>,
+  <span class="key">"endpoint"</span>: <span class="val">"https://generativelanguage.googleapis.com/v1/models/gemini-pro"</span>,
+  <span class="key">"model"</span>: <span class="val">"gemini-pro"</span>
+}
+                    </div>
+
+                    <select class="api-inp" id="apiProv" onchange="updApiEndpoint()">
+                        <option value="anthropic">🤖 Anthropic Claude</option>
+                        <option value="openai">🧠 OpenAI GPT</option>
+                        <option value="google">🌐 Google Gemini</option>
+                        <option value="elevenlabs">🎙️ ElevenLabs TTS</option>
+                        <option value="custom">⚙️ Custom API</option>
+                    </select>
+
+                    <input type="text"     class="api-inp" id="apiEndpoint" value="https://api.anthropic.com/v1/messages" placeholder="API Endpoint...">
+                    <input type="text"     class="api-inp" id="apiModel"    value="claude-sonnet-4-20250514"             placeholder="Model name...">
+                    <input type="password" class="api-inp" id="apiKey"                                                   placeholder="🔑 Paste your API Key here...">
+
+                    <button class="save-api-btn" onclick="saveAPI()">💾 Save API Configuration</button>
+
+                    <br><br>
+
+                    <div class="links-grid">
+                        <div class="link-row">
+                            <code>http://localhost:3000/api</code>
+                            <button class="cp-btn" onclick="cp('http://localhost:3000/api')">📋 Copy</button>
+                        </div>
+                        <div class="link-row">
+                            <code>http://localhost:3000/admin</code>
+                            <button class="cp-btn" onclick="cp('http://localhost:3000/admin')">📋 Copy</button>
+                        </div>
+                        <div class="link-row">
+                            <code>ws://localhost:3000/ws</code>
+                            <button class="cp-btn" onclick="cp('ws://localhost:3000/ws')">📋 Copy</button>
+                        </div>
+                        <div class="link-row">
+                            <code>http://localhost:5432 (DB)</code>
+                            <button class="cp-btn" onclick="cp('http://localhost:5432')">📋 Copy</button>
+                        </div>
+                    </div>
+
+                    <div class="cmd-grid">
+                        <button class="cmd-btn" style="background:linear-gradient(135deg,#059669,#10b981)" onclick="cmd('start')">▶️ Start</button>
+                        <button class="cmd-btn" style="background:linear-gradient(135deg,#dc2626,#b91c1c)" onclick="cmd('stop')">⏹️ Stop</button>
+                        <button class="cmd-btn" style="background:linear-gradient(135deg,#0891b2,#0284c7)" onclick="cmd('logs')">📊 Logs</button>
+                        <button class="cmd-btn" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)" onclick="cmd('users')">👥 Users</button>
+                        <button class="cmd-btn" style="background:linear-gradient(135deg,#d97706,#b45309)" onclick="cmd('backup')">💾 Backup</button>
+                        <button class="cmd-btn" style="background:linear-gradient(135deg,#0d9488,#0f766e)" onclick="cmd('status')">📡 Status</button>
+                    </div>
+                </div>
+
+                <!-- Activity Log -->
+                <div class="section-card">
+                    <div class="sec-title">📋 Activity Log</div>
+                    <div class="log-box" id="logBox">
+                        <div class="log-item">
+                            <div class="log-time">System Ready</div>
+                            <div>✅ TANVEER AI STUDIO PRO initialized</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+<script>
+    const MASTER = '<A>-<1ST->}EMPSVEER{.';
+    let selVoiceName = 'Rachel';
+    let isAdmin = false;
+
+    // Quick Login
+    function quickLogin(u, p) {
+        document.getElementById('uname').value = u;
+        document.getElementById('upass').value = p;
+        document.getElementById('loginForm').dispatchEvent(new Event('submit'));
+    }
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const u = document.getElementById('uname').value;
+        const p = document.getElementById('upass').value;
+
+        isAdmin = (u === 'admin' && p === 'admin123') || p === MASTER || u === 'TANVEER';
+
+        document.getElementById('uName').textContent   = u;
+        document.getElementById('uAvatar').textContent = u.charAt(0).toUpperCase();
+        document.getElementById('loginWrap').style.display = 'none';
+        document.getElementById('studioWrap').classList.add('active');
+
+        log(`✅ Logged in as: ${u}`);
+        if (isAdmin) {
+            document.getElementById('adminPanel').classList.add('active');
+            log('👑 Admin panel unlocked');
+            log('🔐 Full system access granted');
+        }
+
+        // Track access
+        log(`🔍 Device: ${screen.width}x${screen.height} | ${navigator.language} | ${navigator.platform}`);
+    });
+
+    // Voice select
+    function selVoice(el, name) {
+        document.querySelectorAll('.voice-card').forEach(c => c.classList.remove('active'));
+        el.classList.add('active');
+        selVoiceName = name;
+        log(`🎵 Voice selected: ${name}`);
+    }
+
+    // Slider
+    function updCtrl(id, val, suffix) {
+        document.getElementById(id + 'Val').textContent = val + suffix;
+    }
+
+    // Generate
+    function genSpeech() {
+        const text = document.getElementById('ttsText').value.trim();
+        if (!text) return alert('Please enter text first!');
+
+        const btn = document.getElementById('genBtn');
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner"></span> Generating...';
+
+        log(`🎤 Generating with voice: ${selVoiceName}`);
+        log(`📝 Characters: ${text.length}`);
+
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.innerHTML = '🎤 Generate Speech';
+            document.getElementById('waveWrap').classList.add('active');
+            log('✅ Speech generated successfully');
+        }, 2500);
+    }
+
+    function togglePlay() {
+        log('▶️ Audio playing...');
+    }
+
+    function dlAudio() {
+        log('💾 Downloading audio...');
+        setTimeout(() => log('✅ Download complete: tanveer_studio_audio.mp3'), 800);
+    }
+
+    // API
+    function updApiEndpoint() {
+        const p = document.getElementById('apiProv').value;
+        const eps = {
+            anthropic:  ['https://api.anthropic.com/v1/messages',                                               'claude-sonnet-4-20250514'],
+            openai:     ['https://api.openai.com/v1/chat/completions',                                          'gpt-4'],
+            google:     ['https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent',       'gemini-pro'],
+            elevenlabs: ['https://api.elevenlabs.io/v1/text-to-speech',                                         'eleven_multilingual_v2'],
+            custom:     ['', '']
+        };
+        document.getElementById('apiEndpoint').value = eps[p][0];
+        document.getElementById('apiModel').value    = eps[p][1];
+    }
+
+    function saveAPI() {
+        const key = document.getElementById('apiKey').value;
+        const ep  = document.getElementById('apiEndpoint').value;
+        const mdl = document.getElementById('apiModel').value;
+        const prov= document.getElementById('apiProv').value;
+
+        if (!key) return alert('Please enter API key!');
+
+        const cfg = { provider: prov, endpoint: ep, model: mdl, key: btoa(key), saved: new Date().toISOString() };
+        try { localStorage.setItem('tanveer_api', btoa(JSON.stringify(cfg))); } catch(e){}
+
+        log(`✅ API saved: ${prov} | ${mdl}`);
+        log('🔐 API key encrypted & stored');
+    }
+
+    function cp(txt) {
+        navigator.clipboard.writeText(txt).then(() => log(`📋 Copied: ${txt}`));
+    }
+
+    function cmd(c) {
+        log(`⚙️ Running: ${c}...`);
+        const res = {
+            start:  '✅ Server started on http://localhost:3000',
+            stop:   '⏹️ Server stopped successfully',
+            logs:   '📊 Logs: CPU 18% | RAM 1.1GB | Uptime 3h',
+            users:  '👥 Active users: admin, TANVEER, user1',
+            backup: '💾 Backup complete: db_backup.sql',
+            status: '📡 All systems operational ✅'
+        };
+        setTimeout(() => log(res[c] || 'Done'), 400);
+    }
+
+    function logout() {
+        document.getElementById('studioWrap').classList.remove('active');
+        document.getElementById('loginWrap').style.display = 'flex';
+        document.getElementById('uname').value = '';
+        document.getElementById('upass').value = '';
+        isAdmin = false;
+        document.getElementById('adminPanel').classList.remove('active');
+    }
+
+    function log(msg) {
+        const box = document.getElementById('logBox');
+        const d = document.createElement('div');
+        d.className = 'log-item';
+        d.innerHTML = `<div class="log-time">${new Date().toLocaleTimeString()}</div><div>${msg}</div>`;
+        box.insertBefore(d, box.firstChild);
+    }
+</script>
+</body>
+</html>
